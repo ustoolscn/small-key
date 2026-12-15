@@ -31,6 +31,7 @@ final class VaultTests: XCTestCase {
         let schema = try String(contentsOf: root.deletingLastPathComponent().appending(path: "src/Shared/Assets/Schema.sql"), encoding: .utf8)
         let fixture = try String(contentsOf: root.appending(path: "shared.sql"), encoding: .utf8)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Data().write(to: file, options: .withoutOverwriting)
         try sql(schema + "\n" + fixture)
         let store = Vault(directory: directory)
         try store.unlock(password: "Example 小密 2026")
