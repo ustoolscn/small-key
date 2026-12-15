@@ -1,0 +1,14 @@
+.checks/
+.vs/
+bin/
+obj/
+*.dpapi
+*.bin
+*.tmp
+*.bak
+*.log
+*.user
+.env*
+*.pdb
+*.db
+*.sqlite*

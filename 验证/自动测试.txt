@@ -1,0 +1,72 @@
+PASS 1 separate desktop
+Idle working set=54087680 bytes, private=28815360 bytes
+PASS 2 editor contains three fields
+PASS 3 save in UI
+PASS 4 editor contains three fields
+PASS 5 save in UI
+PASS 6 sandboxed encrypted file
+PASS 7 no plaintext in file
+Idle working set=57978880 bytes, private=30191616 bytes
+PASS 8 reopen then select by note
+PASS 9 no foreground blocks input
+PASS 10 button to WinForms / 一起输入
+PASS 11 Unicode literal / Tab / password / no Enter
+PASS isolated Chrome for Testing / pair / no submit
+PASS isolated Chrome for Testing / user / no submit
+PASS isolated Chrome for Testing / password / no submit
+PASS 12 Chrome replay of captured synthetic packet sequence
+PASS 13 button to WinForms / 输入账号
+PASS 14 button to WinForms / 输入密码
+PASS 15 button to WinForms / 一起输入 / lost foreground
+PASS 16 copy selected account via menu
+PASS 17 copy selected password
+PASS 18 clear unchanged copy
+PASS 19 preserve replacement clipboard
+PASS 20 tests use scratch path only
+PASS 21 legacy layout read / uncategorized
+PASS 22 legacy edit keeps protected secret
+PASS 23 corrupt file fails closed without overwrite
+PASS 24 RFC 6238 six vectors / SHA1
+PASS 25 RFC 6238 six vectors / SHA256
+PASS 26 RFC 6238 six vectors / SHA512
+PASS 27 Base32 / time boundary
+PASS 28 custom period
+PASS 29 reject 9 malformed inputs / HOTP
+PASS 30 synthetic QR / PNG / embedded ZXing decode
+PASS 31 non TOTP QR rejected
+PASS 32 encrypted authenticator-only reopen
+PASS 33 remove binding preserves password
+PASS 34 offline / multiple arbitrary order / punctuation and case
+PASS 35 unlabeled mixed text
+PASS 36 DeepSeek contract and local reconstruction
+PASS 37 no input or key in request body
+PASS 38 nine remote rejection scenarios
+PASS 39 key round trip protected
+PASS 40 remove stored API key
+PASS 41 save batch with category
+PASS 42 invalid batch leaves vault unchanged
+PASS 43 move category persists
+PASS 44 uncategorized
+PASS 45 category + case-insensitive login search
+PASS 46 password excluded / empty result disables all three
+PASS 47 clear search
+PASS 48 search selects visible note
+PASS 49 button to WinForms / 一起输入
+PASS 50 Unicode literal / Tab / password / no Enter
+PASS 51 button to WinForms / 输入账号
+PASS 52 button to WinForms / 输入密码
+PASS 53 register 5 hotkeys
+PASS 54 duplicate and bare key rejected
+PASS 55 restart re-registers keys
+PASS 56 occupied shortcut rejected
+PASS 57 WM_HOTKEY dispatch 1
+PASS 58 WM_HOTKEY dispatch 2
+PASS 59 WM_HOTKEY dispatch 3
+PASS 60 hidden selection cannot send
+PASS 61 minimize shortcut
+PASS 62 restore shortcut
+PASS 63 copy OTP shortcut / no password action
+PASS 64 clear and unregister
+PASS 65 offline editable preview in UI
+PASS 66 paste binding preview in UI
+TOTAL PASS 66
