@@ -12,3 +12,7 @@ obj/
 *.pdb
 *.db
 *.sqlite*
+.build/
+.swiftpm/
+.DS_Store
+成品/*.app/
