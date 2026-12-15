@@ -26,6 +26,29 @@ final class VaultTests: XCTestCase {
         XCTAssertEqual(sqlite3_exec(db, text, nil, nil, nil), SQLITE_OK)
     }
 
+    func testSharedSQLiteFixture() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let schema = try String(contentsOf: root.deletingLastPathComponent().appending(path: "src/Shared/Assets/Schema.sql"), encoding: .utf8)
+        let fixture = try String(contentsOf: root.appending(path: "shared.sql"), encoding: .utf8)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try sql(schema + "\n" + fixture)
+        let store = Vault(directory: directory)
+        try store.unlock(password: "Example 小密 2026")
+        let row = try XCTUnwrap(store.entries.first)
+        XCTAssertEqual(row.password, " test+{Tab}🙂 ")
+        XCTAssertEqual(row.otp?.code(at: 59), "94287082")
+        XCTAssertEqual(store.shortcuts[.both], Shortcut(keyCode: 11, flags: 4608))
+        XCTAssertEqual(store.shortcuts[.toggle], Shortcut(keyCode: 0, flags: 2304))
+        var updated = row
+        updated.title = "改名"
+        updated.password = ""
+        try store.update(row.id, with: updated)
+        store.lock()
+        try store.unlock(password: "Example 小密 2026")
+        XCTAssertEqual(store.entries.first?.title, updated.title)
+        XCTAssertEqual(store.entries.first?.password, row.password)
+    }
+
     func testSQLiteColumnsAndSettings() throws {
         let vault = try open()
         let seed = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"

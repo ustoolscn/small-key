@@ -1,0 +1,8 @@
+CREATE TABLE accounts (
+    id TEXT PRIMARY KEY COLLATE NOCASE, title TEXT NOT NULL, login TEXT NOT NULL,
+    password TEXT NOT NULL, category TEXT NOT NULL, otp TEXT NOT NULL
+) STRICT;
+CREATE TABLE settings (
+    id INTEGER PRIMARY KEY CHECK(id=1), salt TEXT NOT NULL, admin_hash TEXT NOT NULL,
+    shortcuts TEXT NOT NULL, api_key TEXT NOT NULL
+) STRICT;

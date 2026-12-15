@@ -1,0 +1,22 @@
+name: 小密
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macOS:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 测试共享数据与界面
+        run: swift test
+      - name: 构建并验证签名
+        run: |
+          ./scripts/build-macos.sh
+          test -f "成品/小密.app/Contents/Resources/Schema.sql"
+          codesign --verify --strict "成品/小密.app"
